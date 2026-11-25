@@ -1,5 +1,8 @@
 const router = require("express").Router();
 
-// ℹ️ Organize and connect all your route files here.
+// Ruta de auth.routes.js
+const authRouter = require("./auth.routes")
+router.use("/auth", authRouter)
+
 
 module.exports = router;
