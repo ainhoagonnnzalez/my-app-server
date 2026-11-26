@@ -11,5 +11,17 @@ function verifyToken(req, res, next) {
     console.log(error);
   }
 }
-module.exports = {verifyToken}
+
+function isAdmin(req, res, next){
+    if(req.payload.role === "admin"){
+        next()
+    }
+    else{
+        res.status(403).json({message: "Only admin can do this"})
+    }
+}
+module.exports = {
+    verifyToken, 
+    isAdmin
+}
 
