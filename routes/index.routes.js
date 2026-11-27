@@ -8,4 +8,7 @@ router.use("/auth", authRouter)
 const carRouter = require("./car.routes");
 router.use ("/cars", carRouter)
 
+const buildRouter = require("./build.routes");
+router.use("/builds", buildRouter);
+
 module.exports = router;

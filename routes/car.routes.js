@@ -4,7 +4,7 @@ const Car = require("../models/Car.model");
 const Part = require("../models/Part.model");
 
 // GET --> "/api/cars"
-router.get("/cars", async (req, res)=>{
+router.get("/", async (req, res)=>{
     const cars = await Car.find({ isActive: true });
     res.status(200).json(cars)
 })

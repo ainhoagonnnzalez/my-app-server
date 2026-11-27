@@ -1,3 +1,5 @@
+const { calculateBuild } = require("./calculateBuild.utils");
+
 function validateBuild(car, parts) {
   const errors = [];
 

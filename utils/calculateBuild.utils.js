@@ -13,7 +13,7 @@ function calculateBuild(car, parts) {
 
   // sumamos a cada pieza lo que cambia, nos guiamos del file Part.model.js
   parts.forEach((part) => {
-    starts.power += part.statsDelta.power;
+    stats.power += part.statsDelta.power;
     stats.acceleration += part.statsDelta.acceleration;
     stats.topSpeed += part.statsDelta.topSpeed;
     stats.weight += part.statsDelta.weight;
