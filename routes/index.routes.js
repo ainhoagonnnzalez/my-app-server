@@ -11,4 +11,7 @@ router.use ("/cars", carRouter)
 const buildRouter = require("./build.routes");
 router.use("/builds", buildRouter);
 
+const commentRouter = require("./comment.routes");
+router.use("/comments", commentRouter);
+
 module.exports = router;
