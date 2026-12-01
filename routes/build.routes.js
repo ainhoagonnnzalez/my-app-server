@@ -95,6 +95,7 @@ router.get("/", async (req, res) => {
 router.get("/mine", verifyToken, async (req, res) => {
   const builds = await Build.find({ owner: req.payload._id })
     .populate("car", "brand model year")
+    .populate("parts", "category image")
     .sort({ createdAt: -1 });
 
   res.status(200).json(builds);
