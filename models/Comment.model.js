@@ -8,6 +8,7 @@ const commentSchema = new Schema(
       trim: true,
       maxlength: [500, "Comment can have up to 500 characters."]
     },
+    
     author: {
       type: Schema.Types.ObjectId,
       ref: "User",
