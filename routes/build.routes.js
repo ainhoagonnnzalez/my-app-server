@@ -85,6 +85,7 @@ router.get("/", async (req, res) => {
   const builds = await Build.find(filter)
     .populate("car", "brand model year")
     .populate("owner", "username")
+    .populate("parts", "category image")
     .sort({ createdAt: -1 })
     .limit(Number(limit) || 0);
 
