@@ -83,9 +83,9 @@ router.get("/", async (req, res) => {
   }
 
   const builds = await Build.find(filter)
-    .populate("car", "brand model year")
+    .populate("car", "brand model year slug wheelPositions")
     .populate("owner", "username")
-    .populate("parts", "category image")
+    .populate("parts", "category image colorKey")
     .sort({ createdAt: -1 })
     .limit(Number(limit) || 0);
 
@@ -95,8 +95,8 @@ router.get("/", async (req, res) => {
 // GET --> "/api/builds/mine" (las builds de la usuaria logueada)
 router.get("/mine", verifyToken, async (req, res) => {
   const builds = await Build.find({ owner: req.payload._id })
-    .populate("car", "brand model year")
-    .populate("parts", "category image")
+    .populate("car", "brand model year slug wheelPositions")
+    .populate("parts", "category image colorKey")
     .sort({ createdAt: -1 });
 
   res.status(200).json(builds);

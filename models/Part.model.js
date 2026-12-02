@@ -40,7 +40,8 @@ const partSchema = new Schema(
     requires: [{ type: Schema.Types.ObjectId, ref: "Part" }],
     incompatibleWith: [{ type: Schema.Types.ObjectId, ref: "Part" }],
     compatibleCars: [{ type: Schema.Types.ObjectId, ref: "Car" }], 
-    image: { type: String }
+    image: { type: String }, 
+    colorKey: { type: String }
   },
   {
     timestamps: true
