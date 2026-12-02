@@ -14,4 +14,8 @@ router.use("/builds", buildRouter);
 const commentRouter = require("./comment.routes");
 router.use("/comments", commentRouter);
 
+router.use("/upload", require("./upload.routes"));
+router.use("/users", require("./user.routes"));
+
+
 module.exports = router;

@@ -77,9 +77,24 @@ router.get("/", async (req, res) => {
     filter.type = type;
   }
 
-  // Si llega una búsqueda, buscamos el texto dentro del nombre
+  // Si llega una búsqueda, buscamos en el nombre de la build y en el coche
   if (search) {
-    filter.name = { $regex: search, $options: "i" };
+    // 1. Coches cuya marca o modelo contienen lo buscado
+    const matchingCars = await Car.find({
+      $or: [
+        { brand: { $regex: search, $options: "i" } },
+        { model: { $regex: search, $options: "i" } },
+      ],
+    });
+    const carIds = matchingCars.map((car) => {
+      return car._id;
+    });
+
+    // 2. Builds cuyo nombre coincide O cuyo coche está en esa lista
+    filter.$or = [
+      { name: { $regex: search, $options: "i" } },
+      { car: { $in: carIds } },
+    ];
   }
 
   const builds = await Build.find(filter)

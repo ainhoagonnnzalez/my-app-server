@@ -26,7 +26,8 @@ const userSchema = new Schema(
       type: String,
       enum: ["user", "admin"],
       default: "user"
-    }
+    }, 
+    avatar: { type: String, default: "" }
   },
   {
     // this second object adds extra properties: `createdAt` and `updatedAt`    
