@@ -5,6 +5,9 @@ const Build = require("../models/Build.model");
 const Payment = require("../models/Payment.model");
 const { verifyToken } = require("../middlewares/auth.middlewares");
 
+const transporter = require("../config/nodemailer.config");
+const { budgetEmail } = require("../utils/budgetEmail.utils");
+
 // Señal para reservar cita en el taller: 50 € (en céntimos)
 const DEPOSIT_PRICE = 5000;
 
@@ -51,12 +54,38 @@ router.post("/create-payment-intent", verifyToken, async (req, res) => {
 router.patch("/update-payment-intent", async (req, res) => {
   const { clientSecret, paymentIntentId } = req.body;
 
-  await Payment.findOneAndUpdate(
-    { clientSecret, paymentIntentId },
-    { status: "succeeded" }
-  );
+  // 1. Buscamos el pago, con el usuario y la build (y dentro de ella, el coche y las piezas)
+  const payment = await Payment.findOne({ clientSecret, paymentIntentId })
+    .populate("buyer", "username email")
+    .populate({ path: "build", populate: ["car", "parts"] });
+
+  if (!payment) {
+    res.status(404).json({ message: "Payment not found" });
+    return;
+  }
+
+  // 2. Si ya estaba pagado (por ejemplo, al recargar la página), no repetimos nada
+  if (payment.status === "succeeded") {
+    res.status(200).json({ message: "Payment already updated" });
+    return;
+  }
+
+  // 3. Lo marcamos como pagado
+  payment.status = "succeeded";
+  await payment.save();
+
+  // 4. Enviamos el presupuesto. Si el email falla, el pago sigue siendo válido
+  try {
+    await transporter.sendMail({
+      from: `"Patina" <${process.env.EMAIL_USER}>`,
+      to: payment.buyer.email,
+      subject: `Tu presupuesto Patina · ${payment.build.name}`,
+      html: budgetEmail(payment.build, payment.buyer, payment.price),
+    });
+  } catch (error) {
+    console.log("Error enviando el email:", error);
+  }
 
   res.status(200).json({ message: "Payment updated" });
 });
-
 module.exports = router;
