@@ -17,5 +17,6 @@ router.use("/comments", commentRouter);
 router.use("/upload", require("./upload.routes"));
 router.use("/users", require("./user.routes"));
 
+router.use("/payment", require("./payment.routes"));
 
 module.exports = router;
