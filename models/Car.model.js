@@ -38,6 +38,7 @@ const carSchema = new Schema(
       front: { x: Number, y: Number, width: Number },
       rear: { x: Number, y: Number, width: Number },
     },
+    defaultPaint: { type: Schema.Types.ObjectId, ref: "Part" },
   },
   {
     timestamps: true,
