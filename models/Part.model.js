@@ -7,6 +7,11 @@ const partSchema = new Schema(
       required: [true, "Name is required."],
       trim: true
     },
+    // Nombre en inglés (opcional): si no existe, el frontend enseña "name"
+    nameEn: {
+      type: String,
+      trim: true
+    },
     category: {
       type: String,
       required: [true, "Category is required."],
